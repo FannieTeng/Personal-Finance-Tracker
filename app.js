@@ -12,10 +12,13 @@ function gapiLoaded() { gapi.load('client', async () => { await gapi.client.init
 function gisLoaded() { tokenClient = google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPES, callback: '' }); gisInited = true; checkAuth(); }
 function checkAuth() { if (gapiInited && gisInited) document.getElementById('auth-btn').onclick = handleAuth; }
 
+// 處理登入與畫面切換
 async function handleAuth() {
     tokenClient.callback = async (resp) => {
-        document.getElementById('auth-section').classList.add('hidden');
-        document.getElementById('main-content').classList.remove('hidden');
+        if(resp.error !== undefined) throw(resp);
+        // 微互動：淡出登入卡片，顯示主系統
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-container').classList.remove('hidden');
         await initializeApp();
     };
     tokenClient.requestAccessToken({prompt: 'consent'});
@@ -87,7 +90,7 @@ function toggleChart(mode) {
     processAndRender();
 }
 
-// 4. 圖表渲染 (使用全新指定色階)
+// 4. 圖表渲染
 function drawChart(dataMap) {
     const ctx = document.getElementById('mainChart').getContext('2d');
     if (myChart) myChart.destroy();
@@ -96,10 +99,9 @@ function drawChart(dataMap) {
     const values = Object.values(dataMap);
     const legendLabels = labels.map((k, i) => `${k}: $${values[i].toLocaleString()}`);
 
-    // 以 #f5a6a1 與 #8ba665 為基準產生的柔和漸層色階
     const chartColors = currentChartMode === '支出' 
-        ? ['#f5a6a1', '#f7b7b3', '#f9c8c5', '#fbd9d7', '#e3948f', '#d1827d'] // 珊瑚粉色系
-        : ['#8ba665', '#9cb876', '#adc987', '#bedb98', '#7a9454', '#688243']; // 草本綠色系
+        ? ['#f5a6a1', '#f7b7b3', '#f9c8c5', '#fbd9d7', '#e3948f', '#d1827d'] 
+        : ['#8ba665', '#9cb876', '#adc987', '#bedb98', '#7a9454', '#688243']; 
 
     myChart = new Chart(ctx, {
         type: 'doughnut',
@@ -109,13 +111,18 @@ function drawChart(dataMap) {
                 data: values,
                 backgroundColor: chartColors,
                 borderWidth: 2,
-                borderColor: '#ffffff'
+                borderColor: '#ffffff',
+                hoverOffset: 4 // 微互動：圖表區塊懸浮放大
             }]
         },
         options: {
             maintainAspectRatio: false,
+            animation: {
+                animateScale: true,
+                animateRotate: true // 微互動：載入時的旋轉展開動畫
+            },
             plugins: {
-                legend: { position: 'right', labels: { boxWidth: 12, padding: 15 } }
+                legend: { position: 'right', labels: { boxWidth: 12, padding: 15, font: {family: "'PingFang TC', sans-serif"} } }
             }
         }
     });
@@ -155,6 +162,13 @@ document.getElementById('record-form').onsubmit = async (e) => {
     e.preventDefault();
     const type = document.getElementById('type').value;
     const cat = document.getElementById('category').value;
+    const btn = document.querySelector('.btn-submit');
+    const originalText = btn.innerText;
+    
+    // 微互動：按下按鈕時的載入狀態
+    btn.innerText = '儲存中...';
+    btn.style.opacity = '0.8';
+
     const values = [[
         Date.now(), document.getElementById('date').value, type,
         (type==='收入' ? cat : ''), (type==='支出' ? cat : ''),
@@ -164,10 +178,24 @@ document.getElementById('record-form').onsubmit = async (e) => {
     
     try {
         await gapi.client.sheets.spreadsheets.values.append({ spreadsheetId: SPREADSHEET_ID, range: '記帳紀錄!A:H', valueInputOption: 'USER_ENTERED', resource: { values } });
-        alert('儲存成功！');
+        
+        // 成功後恢復狀態並重整
+        btn.innerText = '儲存成功 ✓';
+        btn.style.backgroundColor = 'var(--primary-hover)';
+        
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.backgroundColor = '';
+            btn.style.opacity = '1';
+        }, 1500);
+
         fetchRecords();
         document.getElementById('record-form').reset();
         document.getElementById('date').value = new Date().toISOString().split('T')[0];
         updateFormOptions();
-    } catch (err) { alert('儲存失敗，請檢查權限'); }
+    } catch (err) { 
+        alert('儲存失敗，請檢查權限'); 
+        btn.innerText = originalText;
+        btn.style.opacity = '1';
+    }
 };

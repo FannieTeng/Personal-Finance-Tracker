@@ -1,10 +1,11 @@
 /* --- 基礎變數與重設 --- */
 :root {
-    --primary: #8ba665;       /* 新版指定綠色 */
-    --primary-hover: #7a9454; /* 綠色加深(用於 Hover) */
-    --pink: #f5a6a1;          /* 新版指定粉色 */
-    --pink-dark: #e3948f;     /* 粉色加深(用於強調) */
-    --bg-light: #f6f8f4;      /* 極淡綠背景 */
+    --primary: #8ba665;       /* 質感草木綠 */
+    --primary-hover: #7a9454;
+    --primary-light: rgba(139, 166, 101, 0.15); /* 用於發光與懸浮 */
+    --pink: #f5a6a1;          /* 珊瑚粉 */
+    --pink-dark: #e3948f;     
+    --bg-light: #f6f8f4;      
     --card-bg: #ffffff;
     --border-color: #e0e6ed;
     --text-dark: #2c3e50;
@@ -20,117 +21,130 @@ body {
 }
 
 .dashboard-container {
-    max-width: 1100px;
+    max-width: 1200px; /* 稍微加寬以適應 6:4 比例 */
     margin: 20px auto;
     padding: 0 20px;
+    animation: fadeIn 0.6s ease-out; /* 進入主畫面時的淡入動畫 */
 }
 
 .hidden { display: none !important; }
 
-/* --- Header & 按鈕 --- */
-.main-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
+/* --- 登入畫面 (全螢幕置中) --- */
+.login-wrapper {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--bg-light);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
 }
+.login-card {
+    background: var(--card-bg);
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    text-align: center;
+    max-width: 400px; width: 90%;
+    animation: slideUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.login-brand h1 { margin: 0; font-size: 2rem; color: var(--primary); }
+.login-desc { color: var(--text-muted); margin: 15px 0 30px; font-size: 0.95rem; }
+.btn-large { padding: 14px 20px; font-size: 1.05rem; width: 100%; }
+
+/* --- 動畫定義 --- */
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* --- Header --- */
+.main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
 .brand h1 { margin: 0; font-size: 1.6rem; color: var(--text-dark); }
 .tagline { color: var(--text-muted); font-size: 0.85rem; }
+.user-status { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--primary); font-weight: bold; background: white; padding: 6px 12px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.status-dot { width: 8px; height: 8px; background-color: var(--primary); border-radius: 50%; box-shadow: 0 0 0 2px var(--primary-light); }
 
-.btn-auth {
-    background-color: var(--primary);
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-.btn-auth:hover { background-color: var(--primary-hover); }
-
-/* --- 佈局核心 --- */
+/* --- 佈局核心 (6:4 比例) --- */
 .top-layout {
     display: grid;
-    grid-template-columns: 400px 1fr;
+    grid-template-columns: 6fr 4fr; /* 完美 6:4 比例 */
     gap: 20px;
     margin-bottom: 20px;
 }
 
+/* 響應式：螢幕小於 900px 時改為上下排列 */
+@media (max-width: 900px) {
+    .top-layout { grid-template-columns: 1fr; }
+}
+
+/* --- 微互動：卡片 --- */
 .card {
     background: var(--card-bg);
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    display: flex;
-    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08); /* 懸浮時浮現陰影 */
 }
 
-/* 統一卡片標題高度 */
 .card-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    min-height: 76px;
-    box-sizing: border-box;
+    padding: 16px 20px; border-bottom: 1px solid var(--border-color);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; min-height: 76px; box-sizing: border-box;
 }
+.card-header h3 { margin: 0; font-size: 1.05rem; color: var(--text-dark); }
 
-.card-header h3 { margin: 0; font-size: 1rem; color: var(--text-dark); }
-
-/* --- 表單 --- */
+/* --- 表單與微互動 --- */
 form { padding: 20px; }
 .form-group { margin-bottom: 15px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+
+/* 微互動：輸入框 */
 input, select {
     width: 100%; padding: 10px; border: 1px solid var(--border-color);
     border-radius: 8px; box-sizing: border-box; font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 input:focus, select:focus {
-    outline: none;
-    border-color: var(--primary);
+    outline: none; border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light); /* Focus 時的光暈效果 */
 }
-.btn-submit {
-    width: 100%; padding: 12px; background: var(--primary); color: white;
-    border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
-    transition: 0.2s; margin-top: 10px;
+
+/* 微互動：按鈕 */
+.btn-auth, .btn-submit {
+    background-color: var(--primary); color: white; border: none;
+    border-radius: 8px; font-weight: bold; cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
 }
-.btn-submit:hover { background: var(--primary-hover); }
+.btn-submit { width: 100%; padding: 12px; margin-top: 10px; }
+.btn-auth:hover, .btn-submit:hover { background-color: var(--primary-hover); }
+.btn-auth:active, .btn-submit:active { transform: scale(0.98); /* 點擊時微縮效果 */ }
 
 /* --- 分析面板 --- */
 .header-actions { display: flex; align-items: center; gap: 12px; }
-.toggle-group { 
-    display: inline-flex; 
-    align-items: center;
-    background: #f0f0f0; 
-    padding: 4px; 
-    border-radius: 8px; 
-}
+.toggle-group { display: inline-flex; align-items: center; background: #f0f0f0; padding: 4px; border-radius: 8px; }
 .btn-toggle {
-    border: none; background: transparent; padding: 6px 12px;
-    font-size: 0.85rem; cursor: pointer; border-radius: 6px;
-    white-space: nowrap; color: var(--text-muted);
+    border: none; background: transparent; padding: 6px 12px; font-size: 0.85rem;
+    cursor: pointer; border-radius: 6px; white-space: nowrap; color: var(--text-muted);
+    transition: all 0.2s ease;
 }
-.btn-toggle.active { 
-    background: white; 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
-    color: var(--text-dark); 
-    font-weight: bold; 
-}
+.btn-toggle.active { background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); color: var(--text-dark); font-weight: bold; }
 
 .summary-info { display: flex; justify-content: center; gap: 40px; padding: 15px; border-bottom: 1px dashed var(--border-color); }
-.sum-item { font-size: 0.9rem; color: var(--text-muted); }
-.sum-item strong { display: block; font-size: 1.3rem; margin-top: 4px; }
+.sum-item { font-size: 0.9rem; color: var(--text-muted); text-align: center; }
+.sum-item strong { display: block; font-size: 1.4rem; margin-top: 4px; }
 .sum-item.in strong { color: var(--primary); }
 .sum-item.ex strong { color: var(--pink-dark); }
 
 .chart-box { flex-grow: 1; padding: 20px; min-height: 300px; position: relative; }
 
-/* --- 明細列表 --- */
+/* --- 明細列表與微互動 --- */
 .list-card { grid-column: span 2; }
 .filter-controls { display: flex; align-items: center; gap: 15px; }
 .input-inline { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
@@ -138,8 +152,13 @@ input:focus, select:focus {
 
 .table-wrapper { padding: 0; max-height: 500px; overflow-y: auto; }
 table { width: 100%; border-collapse: collapse; min-width: 600px; }
-th { position: sticky; top: 0; background: #f8f9fa; padding: 14px 20px; text-align: left; border-bottom: 2px solid var(--border-color); font-size: 0.85rem; }
-td { padding: 14px 20px; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+th { position: sticky; top: 0; background: #f8f9fa; padding: 14px 20px; text-align: left; border-bottom: 2px solid var(--border-color); font-size: 0.85rem; z-index: 10; }
+td { padding: 14px 20px; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; transition: background-color 0.2s ease; }
 .text-right { text-align: right; }
-.btn-ghost { background: none; border: 1px solid #ccc; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; white-space: nowrap; }
-.btn-ghost:hover { background: #f0f0f0; }
+
+/* 微互動：表格列懸浮 */
+tbody tr:hover td { background-color: var(--primary-light); }
+
+.btn-ghost { background: none; border: 1px solid #ccc; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; white-space: nowrap; transition: all 0.2s ease; }
+.btn-ghost:hover { background: #f0f0f0; border-color: #bbb; }
+.btn-ghost:active { transform: scale(0.95); }

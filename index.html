@@ -3,23 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>個人記帳工具</title>
+    <title>小錢日記 | 個人記帳工具</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <div class="dashboard-container">
-        <header class="main-header">
-            <div class="brand">
-                <h1>個人記帳工具</h1>
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-card">
+            <div class="brand login-brand">
+                <h1>小錢日記</h1>
                 <span class="tagline">Personal Finance Tracker</span>
             </div>
-            <div id="auth-section">
-                <button id="auth-btn" class="btn-auth">登入 Google 帳號</button>
+            <p class="login-desc">管理您的每一筆日常開銷與收入</p>
+            <button id="auth-btn" class="btn-auth btn-large">授權 Google 帳號登入</button>
+        </div>
+    </div>
+
+    <div id="app-container" class="dashboard-container hidden">
+        <header class="main-header">
+            <div class="brand">
+                <h1>小錢日記</h1>
+                <span class="tagline">Personal Finance Tracker</span>
+            </div>
+            <div class="user-status">
+                <span class="status-dot"></span> 已連線至 Google Sheets
             </div>
         </header>
 
-        <main id="main-content" class="hidden">
+        <main id="main-content">
             <div class="top-layout">
                 <section class="card entry-card">
                     <div class="card-header">
@@ -57,7 +68,7 @@
                             <label>描述備註</label>
                             <input type="text" id="description" placeholder="例如：拿鐵咖啡、專案收入...">
                         </div>
-                        <button type="submit" class="btn-submit">儲存紀錄</button>
+                        <button type="submit" class="btn-submit">儲存此筆紀錄</button>
                     </form>
                 </section>
 
