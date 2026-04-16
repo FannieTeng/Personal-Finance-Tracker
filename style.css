@@ -1,0 +1,145 @@
+/* --- 基礎變數與重設 --- */
+:root {
+    --primary: #8ba665;       /* 新版指定綠色 */
+    --primary-hover: #7a9454; /* 綠色加深(用於 Hover) */
+    --pink: #f5a6a1;          /* 新版指定粉色 */
+    --pink-dark: #e3948f;     /* 粉色加深(用於強調) */
+    --bg-light: #f6f8f4;      /* 極淡綠背景 */
+    --card-bg: #ffffff;
+    --border-color: #e0e6ed;
+    --text-dark: #2c3e50;
+    --text-muted: #78909c;
+}
+
+body {
+    font-family: 'PingFang TC', 'Heiti TC', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.hidden { display: none !important; }
+
+/* --- Header & 按鈕 --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.brand h1 { margin: 0; font-size: 1.6rem; color: var(--text-dark); }
+.tagline { color: var(--text-muted); font-size: 0.85rem; }
+
+.btn-auth {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-auth:hover { background-color: var(--primary-hover); }
+
+/* --- 佈局核心 --- */
+.top-layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* 統一卡片標題高度 */
+.card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 76px;
+    box-sizing: border-box;
+}
+
+.card-header h3 { margin: 0; font-size: 1rem; color: var(--text-dark); }
+
+/* --- 表單 --- */
+form { padding: 20px; }
+.form-group { margin-bottom: 15px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+input, select {
+    width: 100%; padding: 10px; border: 1px solid var(--border-color);
+    border-radius: 8px; box-sizing: border-box; font-size: 0.95rem;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+.btn-submit {
+    width: 100%; padding: 12px; background: var(--primary); color: white;
+    border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
+    transition: 0.2s; margin-top: 10px;
+}
+.btn-submit:hover { background: var(--primary-hover); }
+
+/* --- 分析面板 --- */
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.toggle-group { 
+    display: inline-flex; 
+    align-items: center;
+    background: #f0f0f0; 
+    padding: 4px; 
+    border-radius: 8px; 
+}
+.btn-toggle {
+    border: none; background: transparent; padding: 6px 12px;
+    font-size: 0.85rem; cursor: pointer; border-radius: 6px;
+    white-space: nowrap; color: var(--text-muted);
+}
+.btn-toggle.active { 
+    background: white; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+    color: var(--text-dark); 
+    font-weight: bold; 
+}
+
+.summary-info { display: flex; justify-content: center; gap: 40px; padding: 15px; border-bottom: 1px dashed var(--border-color); }
+.sum-item { font-size: 0.9rem; color: var(--text-muted); }
+.sum-item strong { display: block; font-size: 1.3rem; margin-top: 4px; }
+.sum-item.in strong { color: var(--primary); }
+.sum-item.ex strong { color: var(--pink-dark); }
+
+.chart-box { flex-grow: 1; padding: 20px; min-height: 300px; position: relative; }
+
+/* --- 明細列表 --- */
+.list-card { grid-column: span 2; }
+.filter-controls { display: flex; align-items: center; gap: 15px; }
+.input-inline { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.input-inline input { width: auto; padding: 6px; }
+
+.table-wrapper { padding: 0; max-height: 500px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 600px; }
+th { position: sticky; top: 0; background: #f8f9fa; padding: 14px 20px; text-align: left; border-bottom: 2px solid var(--border-color); font-size: 0.85rem; }
+td { padding: 14px 20px; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+.text-right { text-align: right; }
+.btn-ghost { background: none; border: 1px solid #ccc; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; white-space: nowrap; }
+.btn-ghost:hover { background: #f0f0f0; }

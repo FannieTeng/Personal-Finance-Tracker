@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人記帳工具</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="main-header">
+            <div class="brand">
+                <h1>個人記帳工具</h1>
+                <span class="tagline">Personal Finance Tracker</span>
+            </div>
+            <div id="auth-section">
+                <button id="auth-btn" class="btn-auth">登入 Google 帳號</button>
+            </div>
+        </header>
+
+        <main id="main-content" class="hidden">
+            <div class="top-layout">
+                <section class="card entry-card">
+                    <div class="card-header">
+                        <h3>新增帳務紀錄</h3>
+                    </div>
+                    <form id="record-form">
+                        <div class="form-group">
+                            <label>日期</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>收支類型</label>
+                                <select id="type" required>
+                                    <option value="支出">支出</option>
+                                    <option value="收入">收入</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>分類項目</label>
+                                <select id="category" required></select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>金額</label>
+                                <input type="number" id="amount" placeholder="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label>支付方式</label>
+                                <select id="payment" required></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>描述備註</label>
+                            <input type="text" id="description" placeholder="例如：拿鐵咖啡、專案收入...">
+                        </div>
+                        <button type="submit" class="btn-submit">儲存紀錄</button>
+                    </form>
+                </section>
+
+                <section class="card analysis-card">
+                    <div class="card-header">
+                        <h3>比例分析圖</h3>
+                        <div class="header-actions">
+                            <input type="month" id="month-filter">
+                            <div class="toggle-group">
+                                <button type="button" onclick="toggleChart('支出')" id="btn-ex" class="btn-toggle active">看支出</button>
+                                <button type="button" onclick="toggleChart('收入')" id="btn-in" class="btn-toggle">看收入</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-info">
+                        <div class="sum-item in">月收入 <strong id="total-in">$0</strong></div>
+                        <div class="sum-item ex">月支出 <strong id="total-ex">$0</strong></div>
+                    </div>
+
+                    <div class="chart-box">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <section class="card list-card">
+                <div class="card-header">
+                    <h3>收支明細表</h3>
+                    <div class="filter-controls">
+                        <div class="input-inline">
+                            <label>按日篩選：</label>
+                            <input type="date" id="day-filter">
+                        </div>
+                        <button type="button" onclick="clearDayFilter()" class="btn-ghost">重置篩選</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="record-table">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>類型</th>
+                                <th>分類</th>
+                                <th>描述內容</th>
+                                <th>支付</th>
+                                <th class="text-right">金額</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script async defer src="https://accounts.google.com/gsi/client" onload="gisLoaded()"></script>
+    <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+    <script src="app.js"></script>
+</body>
+</html>
